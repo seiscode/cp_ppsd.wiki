@@ -52,7 +52,7 @@
         *   当响应计算型配置文件时，脚本执行PPSD核心计算。这包括读取地震波形数据、应用仪器校正、进行谱估计等。计算会使用计算型配置文件 `[args]` 部分的参数。
         *   计算完成后，PPSD结果将**始终**保存为 `.npz` 文件。文件名由计算型配置文件中的 `output_npz_filename_pattern` (如果提供) 或默认规则确定。
 
-![PPSD多段数据处理流程](./pics/psd_multiple_segments.png)
+![PPSD多段数据处理流程](https://github.com/seiscode/cp_ppsd/blob/main/Docs/pics/psd_multiple_segments.png)
 
 *图2：PPSD多段数据处理工作流程图。该图展示了软件如何将长时间序列地震数据分割成多个时间窗口，对每个窗口进行质量控制、PSD计算和统计累积的完整处理链。多段处理策略能够有效提高PPSD结果的统计稳健性和可靠性。图中最上方的紫色PSD曲线对应的原始波形包含两个地震事件。通过多段PSD曲线的统计分析，可以有效识别异常信号、评估数据质量，并构台站噪声基线模型。*
 
@@ -71,11 +71,11 @@
 
 为了帮助用户更好地理解软件的实际分析能力和输出效果，以下展示了基于真实数据的PDF分析案例：
 
-![多通道PPSD综合分析](./pics/comprehensive_multi_channel_analysis.jpg)
+![多通道PPSD综合分析](https://github.com/seiscode/cp_ppsd/blob/main/Docs/pics/comprehensive_multi_channel_analysis.jpg)
 
 *图2.2：多通道PDF综合分析案例图。该图展示了同一台站不同通道（BHE、BHN、BHZ）的PDF分析结果对比，包括标准PDF图、时间演化特征以及频谱特性。通过多通道对比分析可以评估台站的整体性能、识别方向性噪声源以及验证仪器工作状态的一致性，为地震台站的综合评估提供全面的技术依据。*
 
-![长期噪声监测趋势分析](./pics/long_term_noise_monitoring.jpg)
+![长期噪声监测趋势分析](https://github.com/seiscode/cp_ppsd/blob/main/Docs/pics/long_term_noise_monitoring.jpg)
 
 *图2.3：长期噪声监测趋势分析案例图。该图展示了某台站在较长时间尺度上的噪声变化规律，包括季节性波动、异常事件识别以及噪声水平的长期演化趋势。这种长期监测分析对于台站维护、环境影响评估以及数据质量控制具有重要的实际应用价值。*
 
@@ -199,7 +199,7 @@ merge_fill_value = "None"             # 间隙填充值，默认None使用masked
     *   **作用**: 指定仪器响应文件（元数据）的路径。该文件包含了台站坐标、仪器灵敏度、响应函数等关键信息，对于将原始记录数据转换为实际的地面运动单位至关重要。此参数在PPSD计算时用于进行仪器校正。
     *   **支持格式**: ObsPy支持的多种格式，如 FDSN StationXML (`.xml`) 或 dataless SEED (`.dataless`)。程序已验证支持这两种主要格式。
     *   **示例**: `inventory_path = "./data/inventory.xml"` 或 `inventory_path = "./data/BJ.dataless"`
-     ![BJ_multi_station_response_comparison](./response_plots/BJ_multi_station_response_comparison.png)
+     ![BJ_multi_station_response_comparison](https://github.com/seiscode/cp_ppsd/blob/main/Docs/response_plots/BJ_multi_station_response_comparison.png)
 
 *图2.1：多台站仪器响应特性对比图。该图展示了不同地震台站的仪器响应函数特征，包括振幅响应和相位响应随频率的变化。通过对比分析可以了解不同台站仪器的频率响应特性差异，为PPSD结果的正确解释和台站间数据对比提供重要的技术基础。准确的仪器响应校正是获得可靠PPSD结果的关键前提。*
 
@@ -702,7 +702,7 @@ matplotlib_version = ">=3.5.0"          # Matplotlib库最低版本要求
 
 ## 3.3 PPSD分箱（Binning）概念详解
 
-![地震PSD数据示例](./pics/10.3969-j.issn.1003-1375.2024.03.015-Figure3.jpg)
+![地震PSD数据示例](https://github.com/seiscode/cp_ppsd/blob/main/Docs/pics/10.3969-j.issn.1003-1375.2024.03.015-Figure3.jpg)
 
 *图3：地震功率谱密度数据示例图。该图展示了典型地震台站记录的功率谱密度随频率的变化特征，为理解PPSD分箱概念提供了基础数据参考。图中显示的PSD值将通过分箱过程离散化到预定义的dB区间中，形成PPSD概率密度矩阵的基础数据。*
 
@@ -1429,7 +1429,7 @@ Peterson曲线包括两条重要的包络曲线：
 - **NLNM**（New Low Noise Model，新低噪声模型）：代表全球最安静台站的噪声下限
 - **NHNM**（New High Noise Model，新高噪声模型）：代表全球最嘈杂台站的噪声上限
 
-![Peterson噪声模型标准曲线](./pics/peterson_curves_standard.png)
+![Peterson噪声模型标准曲线](https://github.com/seiscode/cp_ppsd/blob/main/Docs/pics/peterson_curves_standard.png)
 
 *图4：Peterson标准噪声模型参考曲线图。该图展示了地震学中的两个重要基准：蓝色NLNM曲线代表全球最优台站的噪声下限，红色NHNM曲线代表噪声上限。绿色区域表示正常噪声范围，紫色标记显示微震频率特征。这些曲线为PPSD结果评估提供了国际标准参考。*
 
@@ -1702,15 +1702,15 @@ Peterson曲线在不同坐标系统中的显示：
     *   `"temporal"`: 特定周期PSD值随时间变化的曲线图。用户可以选择一个或多个感兴趣的周期点，此图会展示这些周期点上的PSD值如何随着数据记录时间的变化而波动。这有助于识别噪声水平的日变化、周变化或季节性变化，以及特定事件对噪声的影响。
     *   `"spectrogram"`: PPSD的整体时频谱图。此图以类似瀑布图或热力图的形式，展示了在整个分析时间段内，所有周期（或频率）的PSD值。颜色通常代表PSD的强度。它提供了一个全面的视角，可以快速发现噪声在时间和频率域的整体特征，例如特定频率的持续噪声源或随时间变化的宽带噪声事件。
 
-![temporal_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ](./Hz_Pics/temporal_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ.png)
+![temporal_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ](https://github.com/seiscode/cp_ppsd/blob/main/Docs/Hz_Pics/temporal_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ.png)
 
 *图5a：PPSD时间演化图（temporal类型）真实输出示例。该图展示了BHZ通道在多个特定周期（1秒、8秒、20秒等）的功率谱密度随时间的实际变化曲线，清晰显示了噪声水平的时间变化模式、日周期性波动以及异常事件的影响。这是软件实际生成的时间演化分析结果。*
 
-![spectrogram_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ](./Hz_Pics/spectrogram_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ.png)
+![spectrogram_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ](https://github.com/seiscode/cp_ppsd/blob/main/Docs/Hz_Pics/spectrogram_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ.png)
 
 *图5b：PPSD频谱图（spectrogram类型）真实输出示例。该图以时频热力图的形式展示了BHZ通道完整分析时间段内所有频率的PSD值实际分布，颜色表示功率强度。通过这种可视化方式可以直观识别持续性噪声源、间歇性干扰以及频率域的噪声特征。这是软件实际生成的频谱图分析结果。*
 
-![standard_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ](./Hz_Pics/standard_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ.png)
+![standard_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ](https://github.com/seiscode/cp_ppsd/blob/main/Docs/Hz_Pics/standard_Hz_merged_202503251600-202503261430_BJ-DAX-00-BHZ.png)
 
 *图5c：PPSD标准图（standard类型）真实输出示例。该图展示了BHZ通道功率谱密度的概率分布特征，包括Peterson噪声模型参考曲线（蓝色NLNM和红色NHNM）、百分位数统计线以及概率密度颜色图。这是软件最常用的标准PPSD分析输出，为台站噪声评估提供了完整的统计分析视图。*
 
@@ -1897,7 +1897,7 @@ period_limits = [0.1, 100]  # 限制PPSD计算的周期/频率范围，仅分析
 ### 6.4 PPSD结果异常或与预期不符
 -   **问题**: 计算出的PPSD形状奇怪，噪声水平异常高或低，或者与已知参考（如Peterson模型）差异巨大。
 
-![地震台站噪声分类示意图](./pics/noise_class.png)
+![地震台站噪声分类示意图](https://github.com/seiscode/cp_ppsd/blob/main/Docs/pics/noise_class.png)
 
 *图6：地震台站噪声分类与识别参考图。该图展示了不同类型噪声源在频率域的典型分布特征，包括文化噪声、风噪声、海洋噪声、大气噪声和地球噪声等主要类别。通过对比PPSD结果与这些噪声模式，可以有效识别台站环境中的主要噪声源，为问题诊断和台站优化提供重要参考。*
 
