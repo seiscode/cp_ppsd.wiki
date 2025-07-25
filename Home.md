@@ -18,7 +18,7 @@
 - 环境噪声源识别与分析
 - 台站网络噪声水平对比
 
-![PPSD分析主要功能展示](./pics/ppsd_main_example.png)
+![PPSD分析主要功能展示](https://github.com/seiscode/cp_ppsd/blob/main/Docs/pics/ppsd_main_example.png)
 
 *图1：PPSD分析软件主要功能展示图。该图展示了软件的核心输出结果，包括概率密度颜色图（显示不同周期下功率谱密度的概率分布）、Peterson噪声模型参考曲线（蓝色NLNM和红色NHNM）、以及百分位数统计线，为用户提供地震台站背景噪声的全面分析视图。*
 
